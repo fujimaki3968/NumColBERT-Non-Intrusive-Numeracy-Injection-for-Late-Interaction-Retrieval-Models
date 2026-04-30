@@ -1,0 +1,18 @@
+[project]
+name = "numcolbert-non-intrusive-numeracy-injection-for-late-interaction-retrieval-models"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "transformers",
+    "sentence-transformers",
+    "safetensors",
+    "pylate",
+    "datasets",
+    "hydra-core",
+    "omegaconf",
+    "ir-measures",
+    "pandas",
+]

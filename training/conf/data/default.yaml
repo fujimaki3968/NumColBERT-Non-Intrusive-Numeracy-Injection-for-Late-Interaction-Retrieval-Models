@@ -1,0 +1,20 @@
+# Dataset config (paper-compliant)
+# Paths are relative to repo root; resolved to absolute paths in main.py
+
+# Path relative to NumColBERT subtree (or use absolute path)
+jsonl_path: null
+
+query_field: query
+positive_field: positive
+negative_field: negative
+
+loader_mode: standard
+
+numeric_info_fields:
+  query: query_numerical_info
+  positive: positive_numerical_info
+  negative: negative_numerical_info
+
+# Evaluation dataset (optional, same format as training)
+eval_jsonl_path: null
+eval_size: 100

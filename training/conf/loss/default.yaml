@@ -1,0 +1,47 @@
+# Loss function configuration
+
+# Temperature parameter for CachedContrastive loss
+temperature: 0.02
+
+# Mini-batch size for CachedContrastive
+mini_batch_size: 32
+
+# Numeric token contrastive learning loss settings
+# Applies InfoNCE loss to numeric token embeddings to learn numeric condition and unit similarity
+enable_numeric_token_contrastive: true  # Disabled by default, explicitly enable
+
+# Weight for numeric token contrastive learning loss
+numeric_contrastive_weight: 1.0
+
+# Temperature parameter for numeric token contrastive learning (slightly higher than retrieval loss)
+numeric_contrastive_temperature: 0.02
+
+# Contrastive learning mode
+# - "joint": numeric condition match AND unit match -> positive (single contrastive learning)
+# - "separate": compute numeric condition match and unit match as separate losses (two contrastive learnings)
+# - "numeric_only": consider only numeric condition match
+# - "unit_only": consider only unit match
+contrastive_mode: joint
+
+# Relative tolerance for equal/between conditions (0.1 = 10%)
+# Not applied to less_than/greater_than (strict evaluation)
+numeric_tolerance: 0.1
+
+# Mini-batch size for numeric token contrastive learning (memory efficiency)
+numeric_contrastive_mini_batch_size: 32
+
+# Balance between numeric loss and unit loss in separate mode (0.0-1.0)
+# Numeric loss weight = ratio, unit loss weight = 1 - ratio
+separate_mode_weight_ratio: 0.5
+
+# Weight for numeric token detection loss
+numeric_detection_weight: 0.05
+
+# Auxiliary loss weights
+unit_weight: 0.05
+mantissa_weight: 0.05
+exponent_weight: 0.05
+condition_weight: 0.05
+
+# Enable auxiliary losses (False: retrieval loss only)
+enable_auxiliary_loss: true

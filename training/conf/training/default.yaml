@@ -1,0 +1,41 @@
+# Training config (public snapshot)
+num_epochs: 10
+
+max_steps: null
+
+batch_size: 16
+
+learning_rate: 2.0e-5
+
+warmup_ratio: 0.1
+
+fp16: true
+bf16: false
+
+# Output directory (relative or absolute)
+output_dir: ./outputs/numcolbert
+
+run_name: numcolbert_run
+
+report_to: none
+
+save_strategy: epoch
+save_total_limit: 3
+
+eval_strategy: epoch
+
+logging_steps: 10
+logging_first_step: true
+
+gradient_accumulation_steps: 1
+
+max_grad_norm: 1.0
+
+gradient_checkpointing: false
+
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+seed: 42
+
+resume_checkpoint_path: null

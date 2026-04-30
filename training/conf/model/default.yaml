@@ -1,0 +1,17 @@
+# Model config (paper-compliant)
+base_model_name_or_path: colbert-ir/colbertv2.0
+
+# Embedding dimension
+embedding_size: 128
+
+# Number of unit classes for unit prediction head
+num_unit_classes: 1000
+
+# Enable auxiliary prediction heads (unit/mantissa/exponent/condition)
+enable_prediction_heads: true
+
+# Enable gate head for numeric token emphasis
+enable_gate_head: true
+
+# Numeric token classifier threshold
+numeric_classifier_threshold: 0.5

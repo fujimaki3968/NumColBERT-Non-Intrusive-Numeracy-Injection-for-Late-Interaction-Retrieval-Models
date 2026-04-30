@@ -1,0 +1,17 @@
+# NumColBERT training config (public snapshot)
+# Example: uv run python -m src.NumColBERT_Public.training.main
+
+defaults:
+  - data: default
+  - model: default
+  - training: default
+  - loss: default
+  - _self_
+
+# Hydra output directory settings
+hydra:
+  run:
+    dir: ${training.output_dir}/.hydra_${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${training.output_dir}/.multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}
